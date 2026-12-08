@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capodanno a Parigi 2026</title>
+<meta name="claude:search" content="Guida per un Capodanno a Parigi: la top ten di PB's best e altri indirizzi con 62 indirizzi tra ristoranti, bar à vin, cocktail bar, club, botteghe e mercati. Una mappa degli arrondissement con i posti numerati e colorati per tipo, filtri per categoria, e per ognuno una nota e il link a Google Maps. Stile da carta della città, chiaro, pensato anche per il telefono.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* plan: carta di città — mappa degli arrondissement a sinistra, elenco a destra; su telefono mappa sopra e elenco sotto */
+:root{--paper:#f2f3f0;--card:#ffffff;--ink:#16181b;--muted:#61666d;--line:#dcded8;--land:#ffffff;--land2:#f7f7f4;--water:#bcd3e0;--cM:#e0502a;--cV:#9b1f45;--cC:#14857f;--cN:#5a3fd0;--cB:#b88100;--warn:#b3261e;--display:'Instrument Serif',Georgia,serif;--body:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121416;--card:#1b1e21;--ink:#eef0ee;--muted:#9aa0a6;--line:#2c3034;--land:#1c1f22;--land2:#202428;--water:#22394a;--cM:#ff7a52;--cV:#e0587f;--cC:#36b8af;--cN:#9580ff;--cB:#e0aa2a;--warn:#ff7b72;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#121416;--card:#1b1e21;--ink:#eef0ee;--muted:#9aa0a6;--line:#2c3034;--land:#1c1f22;--land2:#202428;--water:#22394a;--cM:#ff7a52;--cV:#e0587f;--cC:#36b8af;--cN:#9580ff;--cB:#e0aa2a;--warn:#ff7b72;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:22px 20px 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;border-bottom:1px solid var(--line)}
+.ttl{display:flex;flex-direction:column;gap:2px}
+.eb{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,8vw,72px);line-height:.9;letter-spacing:-.01em}
+h1 em{font-style:italic}
+.lead{max-width:46ch;color:var(--muted);font-size:14px}
+.filters{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-left:auto}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;font-weight:500}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip b{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="false"]{opacity:.45}
+.chip[aria-pressed="false"] i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}
+@media (max-width:760px){.filters{margin-left:0}}
+</style>
+<header class="top">
+  <div class="ttl">
+    <span class="eb">PB&#8217;s best · top ten e altri 52</span>
+    <h1>Capodanno a <em>Parigi</em> 2026</h1>
+  </div>
+  <p class="lead">Ristoranti, bar à vin, cocktail bar, botteghe e qualche club. Tocca un numero sulla mappa o un posto nell'elenco.</p>
+  <div class="filters">
+    <div class="seg" role="group" aria-label="Mostra"><button type="button" id="s-all" aria-pressed="true">Tutti (62)</button><button type="button" id="s-top" aria-pressed="false">Solo la top ten</button></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (min-width:861px){html,body{height:100%}body{display:flex;flex-direction:column}.wrap{flex:1;min-height:0}.list{overflow:auto}}
+.mapbox{position:relative;height:100%;border-right:1px solid var(--line);background:var(--land2);overflow:hidden;touch-action:none}
+#map{width:100%;height:100%;display:block;cursor:grab}
+#map.drag{cursor:grabbing}
+.arr{fill:var(--land);stroke:var(--line);stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.arrn{font-family:var(--body);font-weight:600;fill:var(--muted);opacity:.22;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.seine{fill:none;stroke:var(--water);stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.isle{fill:var(--land);stroke:none}
+.canal{fill:none;stroke:var(--water);stroke-width:3.5px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.canalc{fill:none;stroke:var(--water);stroke-width:2px;vector-effect:non-scaling-stroke;stroke-dasharray:3 4;stroke-linecap:round}
+.lm{fill:var(--muted)}
+.lml{font-family:var(--body);font-weight:500;font-size:var(--lmfs,60px);fill:var(--muted);paint-order:stroke;stroke:var(--land);stroke-linejoin:round}
+.pin{cursor:pointer}
+.pin circle{stroke:var(--card);transition:r .15s}
+.pin text{font-family:var(--body);font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-variant-numeric:tabular-nums}
+.pin.L circle{fill:var(--card)!important;stroke:var(--pc)}
+.pin.L text{fill:var(--pc)}
+.pin.P circle,.pin.A circle{fill:var(--pc)}
+.pin.P text,.pin.A text{fill:#fff}
+.pin.on circle.halo,.pin.T circle.halo{opacity:1}
+.pin.T:not(.on) circle.halo{stroke:var(--pc)!important}
+.halo{fill:none!important;stroke:var(--ink)!important;opacity:0}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.zoom button{width:38px;height:38px;font-size:19px;font-weight:500}
+.zoom button+button{border-top:1px solid var(--line)}
+.legend{position:absolute;left:12px;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;display:flex;gap:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.legend i.o{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.mapbox{position:relative;height:min(62vh,560px);border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<div class="wrap">
+  <div class="mapbox" id="mapbox">
+    <svg id="map" role="img" aria-label="Mappa di Parigi con i posti numerati"></svg>
+    
+    <div class="zoom"><button type="button" id="zin" aria-label="Avvicina">+</button><button type="button" id="zout" aria-label="Allontana">−</button><button type="button" id="zfit" aria-label="Mostra tutti i posti" style="font-size:14px">⤢</button></div>
+  </div>
+<style>
+.list{padding:8px 16px 40px;min-width:0}
+.sec{font-family:var(--display);font-size:28px;font-weight:400;margin:22px 4px 10px;display:flex;align-items:baseline;gap:10px}
+.sec small{font-family:var(--body);font-size:13px;color:var(--muted)}
+.cards{display:flex;flex-direction:column;gap:8px}
+.card{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--muted)}
+.card.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.card.top{border-left:4px solid var(--pc);padding-left:11px}
+.num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;background:var(--pc);color:#fff;margin-top:1px}
+.card.L .num{background:transparent;color:var(--pc);box-shadow:inset 0 0 0 2px var(--pc)}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.hd h3{font-size:16px;font-weight:600;line-height:1.25}
+.meta{font-size:12px;font-weight:500;color:var(--pc)}
+.txt{grid-column:2;font-size:14px;color:var(--muted);max-width:62ch}
+.warn{grid-column:2;font-size:13px;font-weight:500;color:var(--warn)}
+.ft{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:2px}
+.go{font-size:13px;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--line)}
+.go:hover{border-color:var(--ink)}
+.fl{font-size:12px;color:var(--muted)}
+.empty{padding:30px 6px;color:var(--muted)}
+.foot{margin:26px 4px 0;font-size:12px;color:var(--muted);max-width:60ch}
+</style>
+  <main class="list" id="list"></main>
+</div>
+<script>
+const D={"W":1800,"H":964,"arr":[{"n":2,"d":"M849,337L907,351L954,366L929,432L778,377L763,362L762,359L849,337Z","cx":849,"cy":365},{"n":3,"d":"M1013,382L1030,398L1044,434L1057,516L1027,509L1007,500L985,484L972,469L947,456L923,447L953,366L1013,382Z","cx":998,"cy":445},{"n":5,"d":"M935,729L889,719L823,697L868,578L880,539L882,536L899,544L923,559L957,572L1003,597L1039,637L1031,644L1009,692L935,729Z","cx":934,"cy":627},{"n":6,"d":"M677,616L695,605L733,578L754,563L766,559L787,511L804,479L831,487L853,506L867,523L882,537L880,539L868,577L823,697L702,636L677,616Z","cx":787,"cy":564},{"n":7,"d":"M626,628L610,613L482,490L518,449L558,431L690,427L786,473L804,479L787,511L779,532L770,551L764,561L754,563L697,606L656,627L639,634L626,628Z","cx":679,"cy":541},{"n":8,"d":"M567,419L555,413L547,373L536,346L523,322L516,323L512,318L515,311L522,310L540,272L539,269L542,264L547,267L622,242L678,232L755,209L753,293L751,298L753,316L753,321L748,330L750,331L745,364L740,365L741,369L708,435L690,427L568,431L567,419Z","cx":630,"cy":331},{"n":9,"d":"M846,225L919,205L921,239L916,260L915,278L908,295L906,315L907,351L849,337L745,363L750,331L749,330L753,321L754,316L751,298L752,292L755,209L760,207L772,195L830,222L846,225Z","cx":824,"cy":277},{"n":10,"d":"M1059,202L1062,211L1070,218L1070,262L1075,268L1073,274L1120,335L1090,351L1026,383L1021,389L1013,382L954,366L907,350L906,315L909,294L915,277L917,256L921,239L918,205L990,197L1031,199L1059,202Z","cx":1005,"cy":281},{"n":11,"d":"M1165,391L1170,402L1197,438L1213,487L1231,497L1247,508L1277,566L1283,595L1281,602L1258,599L1173,579L1142,576L1080,554L1070,545L1063,547L1045,434L1030,398L1021,389L1026,383L1119,335L1165,391Z","cx":1155,"cy":487},{"n":13,"d":"M864,711L889,719L914,725L936,729L1010,692L1031,644L1039,637L1205,843L1180,856L1133,899L1020,958L972,955L954,943L934,937L899,955L879,955L879,941L882,922L878,912L867,899L860,874L861,844L858,788L857,782L864,711Z","cx":947,"cy":833},{"n":14,"d":"M567,855L710,676L714,681L736,652L822,696L864,712L857,782L860,817L861,853L860,879L867,901L878,914L882,922L879,942L879,954L817,951L797,932L567,855Z","cx":801,"cy":832},{"n":15,"d":"M500,832L387,762L367,799L373,806L357,815L340,825L320,824L316,791L341,764L330,744L308,751L293,746L396,592L465,518L482,489L624,627L639,634L677,617L702,635L736,652L714,681L709,674L567,854L500,832Z","cx":477,"cy":719},{"n":16,"d":"M410,266L519,315L537,345L549,376L555,411L567,419L569,432L513,451L475,497L453,533L391,603L293,747L247,741L218,700L225,632L192,631L129,600L23,597L13,520L55,397L111,353L166,288L227,312L250,241L410,266Z","cx":324,"cy":467},{"n":17,"d":"M409,265L433,216L496,153L539,140L601,79L659,45L716,18L777,16L744,163L755,209L680,233L619,243L542,268L519,315L409,265Z","cx":593,"cy":175},{"n":18,"d":"M1071,16L1071,61L1082,76L1071,86L1047,163L1044,174L1030,198L986,198L919,206L847,226L829,222L772,198L760,208L755,209L743,162L777,15L946,10L1071,16Z","cx":935,"cy":136},{"n":19,"d":"M1352,271L1305,292L1254,300L1217,297L1198,308L1190,307L1176,315L1119,334L1071,268L1070,216L1061,210L1059,201L1030,198L1045,173L1057,134L1071,86L1081,75L1071,62L1071,16L1119,21L1204,17L1230,27L1243,44L1268,182L1302,228L1337,246L1352,271Z","cx":1169,"cy":189},{"n":1,"d":"M708,436L741,370L740,365L761,359L778,378L929,432L903,502L899,503L893,521L882,536L866,523L852,505L829,487L786,473L708,436Z","cx":818,"cy":455},{"n":4,"d":"M1029,626L1002,596L956,572L923,559L900,544L882,536L893,521L900,504L903,502L923,447L946,456L972,468L985,484L1008,500L1027,510L1057,516L1063,550L1042,615L1029,626Z","cx":970,"cy":533},{"n":12,"d":"M1395,617L1380,731L1359,756L1391,763L1450,739L1437,686L1430,669L1435,652L1448,642L1467,673L1569,686L1576,642L1588,643L1587,626L1630,627L1628,637L1695,647L1752,668L1799,731L1794,758L1766,787L1759,830L1772,834L1763,882L1747,921L1720,947L1683,949L1644,936L1563,932L1562,919L1522,886L1491,869L1449,868L1433,869L1415,864L1369,859L1337,837L1314,812L1296,807L1256,825L1220,835L1205,843L1029,624L1042,614L1063,546L1071,546L1080,554L1143,577L1175,580L1259,600L1395,617Z","cx":1458,"cy":744},{"n":20,"d":"M1386,411L1392,480L1391,539L1396,552L1400,570L1394,617L1281,602L1283,595L1276,567L1247,508L1213,487L1196,437L1167,401L1165,390L1119,334L1178,314L1190,306L1200,308L1218,297L1254,300L1305,292L1351,271L1369,310L1386,346L1386,411Z","cx":1286,"cy":426}],"seine":"M296,856L312,763L341,697L373,623L406,564L465,519L505,470L545,439L568,427L629,425L656,426L700,430L746,448L773,465L831,489L857,502L900,528L944,552L988,581L1017,617L1035,645L1069,676L1102,710L1124,748L1144,786L1200,842L1281,898","canal":"M1044,374L1025,338L1014,295L1025,269L1047,244L1065,218L1094,191L1132,166L1164,141","canalc":"M1060,590L1063,548L1069,492L1057,425L1044,374","cite":"M853,495L882,514L920,539L935,554L907,548L875,527L850,505Z","louis":"M944,548L977,562L995,574L971,569L948,557Z","lm":[{"n":"Bastille","x":1063,"y":545},{"n":"République","x":1023,"y":386},{"n":"Gare du Nord","x":961,"y":237},{"n":"Gare de l'Est","x":989,"y":283},{"n":"Gare de Lyon","x":1101,"y":645},{"n":"Notre-Dame","x":921,"y":548},{"n":"Louvre","x":831,"y":463},{"n":"Tour Eiffel","x":516,"y":488},{"n":"Sacré-Cœur","x":872,"y":173},{"n":"Père-Lachaise","x":1239,"y":454},{"n":"Pompidou","x":938,"y":462},{"n":"Nation","x":1258,"y":599},{"n":"Arc de Triomphe","x":519,"y":316}],"places":[{"id":238,"n":"Bambino","c":"V","s":"P","t":"Vino naturale, piccoli piatti e vinili. Dopo le 23 diventa quasi un club.","x2":"","x":1067,"y":454,"ap":false,"u":"https://maps.google.com/?cid=13537161601735890259","off":false,"top":true,"k":1},{"id":244,"n":"Brutos","c":"M","s":"L","t":"Asador franco-brasiliano sulla square Gardette: carne, ma anche verdure, cotte sulla brace a legna. Solo la sera.","x2":"","x":1128,"y":453,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Brutos+Paris","off":false,"top":true,"k":2},{"id":246,"n":"Candelaria","c":"C","s":"P","t":"Taqueria davanti, cocktail bar nascosto dietro la porta in fondo.","x2":"","x":1025,"y":437,"ap":false,"u":"https://maps.google.com/?cid=18329119746784726720","off":false,"top":true,"k":3},{"id":247,"n":"Clamato","c":"M","s":"P","t":"Il bancone di mare della squadra di Septime: piccoli piatti, crudi, niente prenotazioni. Meglio presto o dopo le 21:30.","x2":"","x":1148,"y":542,"ap":false,"u":"https://maps.google.com/?cid=14554041083665199659","off":false,"top":true,"k":4},{"id":251,"n":"Double Dragon","c":"M","s":"L","t":"Cucina asiatica delle sorelle Levha (Le Servan).","x2":"","x":1141,"y":441,"ap":false,"u":"https://maps.google.com/?cid=972382536314200775","off":false,"top":true,"k":5},{"id":273,"n":"Le Mary Celeste","c":"C","s":"P","t":"Cocktail, ostriche e piccoli piatti al bancone. Ci ho mangiato benissimo: uovo alla diavola, branzino con porri, Champagne Lointier.","x2":"","x":1032,"y":450,"ap":false,"u":"https://maps.google.com/?cid=872394065801039979","off":false,"top":true,"k":6},{"id":276,"n":"Le Verre Volé","c":"V","s":"P","t":"Indirizzo storico del vino naturale, sul canale. Eccellente; meglio prenotare.","x2":"","x":1021,"y":327,"ap":false,"u":"https://maps.google.com/?cid=11537081553782396809","off":false,"top":true,"k":7},{"id":279,"n":"Little Red Door","c":"C","s":"P","t":"Uno dei cocktail bar più premiati di Parigi, dietro la porticina rossa di rue Charlot.","x2":"","x":1022,"y":430,"ap":false,"u":"https://maps.google.com/?cid=14221331569511863422","off":false,"top":true,"k":8},{"id":282,"n":"Ma Cave Fleury","c":"V","s":"P","t":"La cave della maison Fleury: Champagne Brut Nature, salumi e formaggi. Ottima per aperitivo e bottiglie da portare via.","x2":"","x":925,"y":408,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Ma Cave Fleury+Paris","off":false,"top":true,"k":9},{"id":289,"n":"Racines","c":"M","s":"P","t":"Pranzo buonissimo: formaggi, pasta e una cotoletta da ricordare. Vino di Collecapretta.","x2":"","x":863,"y":345,"ap":false,"u":"https://maps.google.com/?cid=7513843300458051057","off":false,"top":true,"k":10},{"id":235,"n":"Adar","c":"M","s":"L","t":"","x2":"","x":685,"y":-311,"ap":true,"u":"https://maps.google.com/?cid=11263208724874979320","off":true,"top":false,"k":11},{"id":236,"n":"Agapé","c":"M","s":"L","t":"Ristorante gastronomico nel 17e.","x2":"","x":605,"y":192,"ap":true,"u":"https://maps.google.com/?cid=11730506203474659713","off":false,"top":false,"k":12},{"id":239,"n":"Barthélémy","c":"B","s":"L","t":"Fromagerie storica di rue de Grenelle.","x2":"","x":743,"y":531,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Barthélémy+Paris","off":false,"top":false,"k":13},{"id":240,"n":"Bataclan","c":"N","s":"L","t":"Sala concerti.","x2":"","x":1075,"y":436,"ap":true,"u":"https://maps.google.com/?cid=9595960013966927585","off":false,"top":false,"k":14},{"id":241,"n":"Billili","c":"M","s":"L","t":"","x2":"","x":922,"y":240,"ap":false,"u":"https://maps.google.com/?cid=9857204064479573783","off":false,"top":false,"k":15},{"id":242,"n":"Bouche","c":"M","s":"L","t":"","x2":"","x":1130,"y":378,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Bouche+Paris","off":false,"top":false,"k":16},{"id":243,"n":"Breizh Café","c":"M","s":"P","t":"Galette e crêpes ottime, nel Marais.","x2":"","x":1009,"y":463,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Breizh Café+Paris","off":false,"top":false,"k":17},{"id":245,"n":"Café Odilon","c":"V","s":"P","t":"Vini sfusi, pizza e insalate a due passi dalla Villette. Semplice e buono.","x2":"","x":1155,"y":145,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Café Odilon+Paris","off":false,"top":false,"k":18},{"id":248,"n":"Cuisine","c":"M","s":"P","t":"Piccoli piatti tra Francia e Giappone, vini naturali.","x2":"","x":873,"y":244,"ap":false,"u":"https://maps.google.com/?cid=11472880867314970883","off":false,"top":false,"k":19},{"id":249,"n":"Dirty Dick","c":"C","s":"L","t":"Tiki bar a Pigalle.","x2":"","x":831,"y":230,"ap":false,"u":"https://maps.google.com/?cid=17450642718738722238","off":false,"top":false,"k":20},{"id":250,"n":"Djoon","c":"N","s":"L","t":"Club house e garage.","x2":"","x":1079,"y":731,"ap":true,"u":"https://maps.google.com/?cid=5984720343456386030","off":false,"top":false,"k":21},{"id":252,"n":"Empire Céleste","c":"M","s":"P","t":"Cucina cinese contemporanea molto buona, e un Savagnin interessante in carta.","x2":"","x":864,"y":629,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Empire Céleste+Paris","off":false,"top":false,"k":22},{"id":254,"n":"Galette Café","c":"M","s":"P","t":"Galette molto buone, sidro e Cabernet Franc alla mescita. Perfetto per un pranzo tardi.","x2":"","x":788,"y":510,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Galette Café+Paris","off":false,"top":false,"k":23},{"id":255,"n":"Haikara Summer","c":"M","s":"L","t":"","x2":"","x":1268,"y":510,"ap":true,"u":"https://maps.google.com/?cid=9815362547646592954","off":false,"top":false,"k":24},{"id":256,"n":"Hôtel Amour","c":"C","s":"L","t":"Hotel con bar e giardino a South Pigalle.","x2":"","x":845,"y":247,"ap":true,"u":"https://maps.google.com/?cid=12247876389012000680","off":false,"top":false,"k":25},{"id":257,"n":"Ici-même","c":"V","s":"L","t":"","x2":"","x":1101,"y":590,"ap":true,"u":"https://maps.google.com/?cid=9842320605357333981","off":false,"top":false,"k":26},{"id":258,"n":"Jacques Genin","c":"B","s":"P","t":"Cioccolato e caramelle: ogni pralina è un'opera d'arte.","x2":"","x":1029,"y":420,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Jacques Genin+Paris","off":false,"top":false,"k":27},{"id":259,"n":"Jones","c":"M","s":"P","t":"Piatti da condividere e vini naturali. Da poco ha una nuova coppia in cucina, con influenze sudamericane.","x2":"","x":1142,"y":508,"ap":false,"u":"https://maps.google.com/?cid=3992781359246516256","off":false,"top":false,"k":28},{"id":260,"n":"L'Arcade","c":"M","s":"P","t":"All'indirizzo dove c'era Fulgurances, in rue Alexandre Dumas.","x2":"","x":1214,"y":548,"ap":false,"u":"https://maps.google.com/?cid=6621016919580846563","off":false,"top":false,"k":29},{"id":261,"n":"L'Attache","c":"V","s":"L","t":"","x2":"","x":1128,"y":509,"ap":false,"u":"https://maps.google.com/?cid=12963940765624322488","off":false,"top":false,"k":30},{"id":262,"n":"L'Entrée des Artistes","c":"C","s":"L","t":"Cocktail bar a Pigalle.","x2":"","x":830,"y":235,"ap":true,"u":"https://maps.google.com/?cid=9137498724618537799","off":false,"top":false,"k":31},{"id":263,"n":"L'Étiquette","c":"V","s":"L","t":"Cave e bar à vins: vini bio e naturali, degustazioni.","x2":"","x":950,"y":547,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=L&#x27;Étiquette+Paris","off":false,"top":false,"k":32},{"id":264,"n":"La Cave de Belleville","c":"V","s":"L","t":"Cave e bar à vins a Belleville.","x2":"","x":1231,"y":341,"ap":true,"u":"https://maps.google.com/?cid=7449549053938543471","off":false,"top":false,"k":33},{"id":265,"n":"La Cidrerie","c":"V","s":"P","t":"Degustazione di sidri artigianali.","x2":"","x":1036,"y":356,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=La Cidrerie+Paris","off":false,"top":false,"k":34},{"id":266,"n":"La Crèmerie","c":"V","s":"L","t":"Minuscola cave à manger in una vecchia latteria.","x2":"","x":833,"y":562,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=La Crèmerie+Paris","off":false,"top":false,"k":35},{"id":267,"n":"La Station – Gare des Mines","c":"N","s":"L","t":"Club e concerti in un'ex stazione, a Porte d'Aubervilliers.","x2":"","x":1067,"y":11,"ap":true,"u":"https://maps.google.com/?cid=13931392184823275785","off":false,"top":false,"k":36},{"id":268,"n":"Le Baratin","c":"M","s":"L","t":"Bistrot storico di Belleville, cucina di Raquel Carena e vini naturali.","x2":"","x":1163,"y":324,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Le Baratin+Paris","off":false,"top":false,"k":37},{"id":269,"n":"Le Baron Rouge","c":"V","s":"L","t":"Vino alla botte e ostriche la domenica, accanto al mercato d'Aligre.","x2":"","x":1124,"y":588,"ap":true,"u":"https://maps.google.com/?cid=12299704364868389706","off":false,"top":false,"k":38},{"id":270,"n":"Le Bistrot Paul Bert","c":"M","s":"A","t":"Il bistrot parigino da manuale: steak au poivre, lumache e «il Paris-Brest più buono del mondo» secondo Leo.","x2":"","x":1176,"y":554,"ap":true,"u":"https://www.google.com/maps/search/?api=1&query=Le Bistrot Paul Bert+Paris","off":false,"top":false,"k":39},{"id":271,"n":"Le Comptoir du Canal","c":"V","s":"P","t":"Formaggi e salumi buoni sul canale, per una cena leggera.","x2":"","x":1082,"y":205,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Le Comptoir du Canal+Paris","off":false,"top":false,"k":40},{"id":272,"n":"Le Comptoir Général","c":"N","s":"P","t":"Grande bar-teatro in un ex magazzino sul canale: musica tropicale, salsa il martedì e il mercoledì.","x2":"","x":1032,"y":331,"ap":false,"u":"https://maps.google.com/?cid=3775393440321931125","off":false,"top":false,"k":41},{"id":274,"n":"Le Pavillon des Canaux","c":"M","s":"P","t":"Casa-caffè sul bassin de la Villette: si mangia nelle stanze. Tacos di lenticchie e Cabernet Franc.","x2":"","x":1132,"y":164,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Le Pavillon des Canaux+Paris","off":false,"top":false,"k":42},{"id":275,"n":"Le Servan","c":"M","s":"P","t":"Bistronomia con influenze asiatiche, delle sorelle Levha.","x2":"","x":1152,"y":458,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Le Servan+Paris","off":false,"top":false,"k":43},{"id":277,"n":"Les Enfants du Marché","c":"M","s":"P","t":"Il bancone dentro il Marché des Enfants Rouges.","x2":"Chiuso: il mercato è bruciato a ottobre 2026.","x":1008,"y":439,"ap":false,"u":"https://maps.google.com/?cid=7014928436598059602","off":false,"top":false,"k":44},{"id":278,"n":"Les Petites Canailles","c":"M","s":"L","t":"","x2":"","x":1054,"y":461,"ap":true,"u":"https://maps.google.com/?cid=14962374496181330918","off":false,"top":false,"k":45},{"id":280,"n":"Lolo Bistrot","c":"M","s":"L","t":"","x2":"","x":907,"y":307,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Lolo Bistrot+Paris","off":false,"top":false,"k":46},{"id":281,"n":"Lolo Cave à manger","c":"V","s":"L","t":"","x2":"","x":852,"y":292,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Lolo Cave à manger+Paris","off":false,"top":false,"k":47},{"id":237,"n":"Marché d'Aligre","c":"B","s":"L","t":"Mercato di quartiere tra il 12e e l'11e, il mattino.","x2":"","x":1126,"y":588,"ap":true,"u":"https://maps.google.com/?cid=2970818731741398660","off":false,"top":false,"k":48},{"id":283,"n":"Marché des Enfants Rouges","c":"B","s":"L","t":"Il mercato coperto più antico di Parigi.","x2":"Chiuso: bruciato a ottobre 2026, alcuni banchi sono in strada.","x":1011,"y":437,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Marché des Enfants Rouges+Paris","off":false,"top":false,"k":49},{"id":284,"n":"Maria Loca","c":"C","s":"L","t":"Cocktail bar.","x2":"","x":1036,"y":558,"ap":true,"u":"https://maps.google.com/?cid=13607398133355911031","off":false,"top":false,"k":50},{"id":285,"n":"Nuits Fauves","c":"N","s":"L","t":"Club sul tetto della Cité de la Mode.","x2":"","x":1072,"y":691,"ap":true,"u":"https://maps.google.com/?cid=2448265984584059903","off":false,"top":false,"k":51},{"id":286,"n":"Parcelles","c":"M","s":"L","t":"Bistrot classico fatto bene, con una cantina seria.","x2":"","x":970,"y":434,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Parcelles+Paris","off":false,"top":false,"k":52},{"id":287,"n":"Passerina","c":"V","s":"P","t":"Il bar à vin con cucina di Giovanni Passerini, accanto al suo ristorante: vini naturali e piatti romani più semplici.","x2":"","x":1105,"y":587,"ap":true,"u":"https://www.google.com/maps/search/?api=1&query=Passerina+Paris","off":false,"top":false,"k":53},{"id":291,"n":"Passerini","c":"M","s":"P","t":"La cucina romana di Giovanni Passerini, pasta fatta in casa e trippa. Accanto c'è la sua enoteca, Passerina.","x2":"","x":1104,"y":588,"ap":false,"u":"https://maps.google.com/?cid=6448624973663287048","off":false,"top":false,"k":54},{"id":288,"n":"Petit Bao","c":"M","s":"P","t":"Bao e ravioli al vapore in un locale stile caffè di Hong Kong. Veloce e allegro.","x2":"","x":1083,"y":506,"ap":false,"u":"https://maps.google.com/?cid=16595414058232224010","off":false,"top":false,"k":55},{"id":290,"n":"RAP Épicerie","c":"B","s":"L","t":"Bottega di prodotti italiani.","x2":"","x":869,"y":264,"ap":true,"u":"https://maps.google.com/?cid=3275120398962749859","off":false,"top":false,"k":56},{"id":292,"n":"Saisons Fromagerie","c":"B","s":"P","t":"Selezione di formaggi eccezionale, anche da portare via.","x2":"","x":944,"y":435,"ap":false,"u":"https://www.google.com/maps/search/?api=1&query=Saisons Fromagerie+Paris","off":false,"top":false,"k":57},{"id":293,"n":"Septime","c":"M","s":"P","t":"Il neo-bistrot che ha cambiato l'est di Parigi. Menu degustazione; si prenota solo online, tre settimane prima.","x2":"","x":1149,"y":541,"ap":false,"u":"https://maps.google.com/?cid=226032196792640665","off":false,"top":false,"k":58},{"id":294,"n":"Septime La Cave","c":"V","s":"P","t":"Minuscola enoteca della famiglia Septime: vino naturale al bicchiere e qualcosa da stuzzicare. L'aperitivo perfetto prima di Clamato.","x2":"","x":1143,"y":540,"ap":false,"u":"https://maps.google.com/?cid=10408497566276365058","off":false,"top":false,"k":59},{"id":295,"n":"Urfa Dürüm","c":"M","s":"P","t":"Dürüm curdi cotti sulla brace, pochi euro, sgabelli in strada.","x2":"","x":954,"y":332,"ap":false,"u":"https://maps.google.com/?cid=17080579161924071182","off":false,"top":false,"k":60},{"id":296,"n":"Yard Cave","c":"V","s":"L","t":"","x2":"","x":1484,"y":280,"ap":true,"u":"https://maps.google.com/?cid=5163899553133413880","off":true,"top":false,"k":61},{"id":253,"n":"Épicerie La Lotta","c":"B","s":"L","t":"","x2":"","x":1085,"y":1371,"ap":true,"u":"https://maps.google.com/?cid=15988514706202446890","off":true,"top":false,"k":62}]};
+const CAT={M:['Mangiare','--cM'],V:['Vino e sidro','--cV'],C:['Cocktail','--cC'],N:['Notte e musica','--cN'],B:['Botteghe e mercati','--cB']};
+const NS='http://www.w3.org/2000/svg';
+let onlyTop=false, fc=new Set(Object.keys(CAT)), sel=null;
+const svg=document.getElementById('map');
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+// base map
+const gBase=el('g',{},svg);
+D.arr.forEach(a=>el('path',{d:a.d,class:'arr'},gBase));
+el('path',{d:D.seine,class:'seine'},gBase);
+el('path',{d:D.cite,class:'isle'},gBase);el('path',{d:D.louis,class:'isle'},gBase);
+el('path',{d:D.canalc,class:'canalc'},gBase);el('path',{d:D.canal,class:'canal'},gBase);
+D.arr.forEach(a=>{const t=el('text',{x:a.cx,y:a.cy,class:'arrn'},gBase);t.textContent=a.n});
+const gLm=el('g',{},svg);
+D.lm.forEach(l=>{el('circle',{cx:l.x,cy:l.y,class:'lm'},gLm);const t=el('text',{class:'lml','data-x':l.x,'data-y':l.y},gLm);t.textContent=l.n});
+const gPins=el('g',{},svg);
+const pinEls={};
+D.places.forEach(p=>{
+  if(p.off)return;
+  const g=el('g',{class:'pin P'+(p.top?' T':''),tabindex:0,role:'button','aria-label':p.k+'. '+p.n},gPins);
+  g.style.setProperty('--pc',`var(${CAT[p.c][1]})`);
+  el('circle',{cx:p.x,cy:p.y,class:'halo'},g);el('circle',{cx:p.x,cy:p.y,class:'dot'},g);
+  const t=el('text',{x:p.x,y:p.y},g);t.textContent=p.k;
+  g.addEventListener('click',e=>{e.stopPropagation();select(p.id,'map')});
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p.id,'map')}});
+  pinEls[p.id]=g;
+});
+D.places.filter(p=>p.top&&pinEls[p.id]).forEach(p=>gPins.appendChild(pinEls[p.id]));
+// view box
+let vb={x:0,y:0,w:D.W,h:D.H};
+function apply(){
+  svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const r=svg.getBoundingClientRect();const s=vb.w/Math.max(r.width,1);
+  const R=11*s, sw=2*s;
+  for(const id in pinEls){const g=pinEls[id];const big=+id===sel||g.classList.contains('T');
+    g.querySelector('.dot').setAttribute('r',big?R*1.25:R);g.querySelector('.dot').setAttribute('stroke-width',sw*(g.classList.contains('L')?1.3:1));
+    g.querySelector('.halo').setAttribute('r',R*1.25+4*s);g.querySelector('.halo').setAttribute('stroke-width',2.5*s);
+    g.querySelector('text').setAttribute('font-size',R*1.0)}
+  svg.style.setProperty('--lmfs',(12*s)+'px');
+  gBase.querySelectorAll('.arrn').forEach(t=>t.setAttribute('font-size',Math.min(34*s,110)));
+  gLm.querySelectorAll('circle').forEach(q=>q.setAttribute('r',3.2*s));
+  gLm.querySelectorAll('text').forEach(q=>{q.setAttribute('x',+q.dataset.x+7*s);q.setAttribute('y',+q.dataset.y+4*s);q.style.strokeWidth=(3*s)+'px'})
+}
+function fit(list,all){
+  let pts=list.filter(p=>!p.off);
+  if(!all&&pts.length>8){const q=(a,f)=>{const b=[...a].sort((m,n)=>m-n);return b[Math.floor(f*(b.length-1))]};
+    const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);const lo=[q(xs,.04),q(ys,.04)],hi=[q(xs,.96),q(ys,.96)];
+    pts=pts.filter(p=>p.x>=lo[0]&&p.x<=hi[0]&&p.y>=lo[1]&&p.y<=hi[1])}if(!pts.length){vb={x:0,y:0,w:D.W,h:D.H};return apply()}
+  let x0=Math.min(...pts.map(p=>p.x)),x1=Math.max(...pts.map(p=>p.x)),y0=Math.min(...pts.map(p=>p.y)),y1=Math.max(...pts.map(p=>p.y));
+  const r=svg.getBoundingClientRect(),ar=r.width/Math.max(r.height,1);
+  let w=Math.max(x1-x0,250)*1.12+160,h=Math.max(y1-y0,250)*1.12+160;
+  if(w/h<ar)w=h*ar;else h=w/ar;
+  vb={x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w,h};apply();
+}
+function zoomAt(f,cx,cy){
+  const r=svg.getBoundingClientRect();
+  const px=cx===undefined?vb.x+vb.w/2:vb.x+(cx-r.left)/r.width*vb.w, py=cy===undefined?vb.y+vb.h/2:vb.y+(cy-r.top)/r.height*vb.h;
+  let w=Math.min(Math.max(vb.w*f,300),D.W*1.6),h=w*vb.h/vb.w;
+  vb={x:px-(px-vb.x)*w/vb.w,y:py-(py-vb.y)*h/vb.h,w,h};apply();
+}
+document.getElementById('zin').onclick=()=>zoomAt(.7);
+document.getElementById('zout').onclick=()=>zoomAt(1/.7);
+document.getElementById('zfit').onclick=()=>fit(visible(),true);
+svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY>0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+const ptrs=new Map();let last=null,moved=0;
+svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,e);svg.setPointerCapture(e.pointerId);svg.classList.add('drag');moved=0});
+svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,e);
+  const r=svg.getBoundingClientRect();
+  if(ptrs.size===1){const dx=(e.clientX-prev.clientX)/r.width*vb.w,dy=(e.clientY-prev.clientY)/r.height*vb.h;moved+=Math.abs(e.clientX-prev.clientX)+Math.abs(e.clientY-prev.clientY);vb.x-=dx;vb.y-=dy;apply()}
+  else if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(last)zoomAt(last/d,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);last=d;moved=99}});
+const end=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)last=null;if(!ptrs.size)svg.classList.remove('drag')};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+window.addEventListener('resize',()=>apply());
+// filters
+const chips=document.getElementById('chips');
+Object.entries(CAT).forEach(([k,[n,v]])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.c=k;b.setAttribute('aria-pressed','true');b.style.setProperty('--c',`var(${v})`);b.innerHTML=`<i></i>${n} <b>${D.places.filter(p=>p.c===k).length}</b>`;
+  b.onclick=()=>{if(fc.has(k)&&fc.size===Object.keys(CAT).length){fc=new Set([k])}else if(fc.has(k)){fc.delete(k);if(!fc.size)fc=new Set(Object.keys(CAT))}else fc.add(k);update(true)};chips.appendChild(b)});
+function visible(){return D.places.filter(p=>fc.has(p.c)&&(!onlyTop||p.top))}
+document.getElementById('s-all').onclick=()=>{onlyTop=false;update(true)};document.getElementById('s-top').onclick=()=>{onlyTop=true;update(true)};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function update(refit){
+  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',fc.has(b.dataset.c)));
+  document.getElementById('s-all').setAttribute('aria-pressed',!onlyTop);document.getElementById('s-top').setAttribute('aria-pressed',onlyTop);
+  const vis=visible(),ids=new Set(vis.map(p=>p.id));
+  for(const id in pinEls)pinEls[id].style.display=ids.has(+id)?'':'none';
+  const L=document.getElementById('list');let h='';
+  const card=p=>`<article class="card${p.top?' top':''}${p.id===sel?' on':''}" id="c${p.id}" data-id="${p.id}" style="--pc:var(${CAT[p.c][1]})" tabindex="0">
+      <span class="num">${p.k}</span><div class="hd"><h3>${esc(p.n)}</h3><span class="meta">${CAT[p.c][0]}</span></div>
+      ${p.t?`<p class="txt">${esc(p.t)}</p>`:''}${p.x2?`<p class="warn">${esc(p.x2)}</p>`:''}
+      <div class="ft"><a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">Apri in Google Maps ↗</a>${p.off?'<span class="fl">Posizione da verificare, non è sulla mappa</span>':''}</div></article>`;
+  [[true,'La top ten'],[false,'Tutti gli altri']].forEach(([t,title])=>{const ps=vis.filter(p=>p.top===t);if(!ps.length)return;
+    h+=`<h2 class="sec">${title}<small>${ps.length}</small></h2><div class="cards">`+ps.map(card).join('')+'</div>'});
+  if(!vis.length)h='<p class="empty">Nessun posto con questi filtri.</p>';
+  h+='<p class="foot">Elenco personale, aggiornato a dicembre 2026. Prima di andare controlla orari e prenotazioni dal link di Google Maps.</p>';
+  L.innerHTML=h;
+  L.querySelectorAll('.card').forEach(c=>{c.addEventListener('click',e=>{if(e.target.closest('a'))return;select(+c.dataset.id,'list')});c.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('a'))select(+c.dataset.id,'list')})});
+  if(refit)fit(vis);else apply();
+}
+function select(id,from){
+  sel=id;const p=D.places.find(q=>q.id===id);
+  document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));
+  const c=document.getElementById('c'+id);if(c)c.classList.add('on');
+  for(const k in pinEls)pinEls[k].classList.toggle('on',+k===id);
+  if(pinEls[id]){gPins.appendChild(pinEls[id]);
+    if(from==='list'){const w=Math.min(vb.w,1400),h=w*vb.h/vb.w;vb={x:p.x-w/2,y:p.y-h/2,w,h};
+      if(window.matchMedia('(max-width:860px)').matches)document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'start'})}}
+  apply();
+  if(from==='map'&&c)c.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+svg.addEventListener('click',e=>{if(moved>6)return;if(!e.target.closest('.pin')&&sel){sel=null;document.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));apply()}});
+update(true);
+requestAnimationFrame(()=>fit(visible()));
+</script>
+</body>
+</html>
